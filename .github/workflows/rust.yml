@@ -1,0 +1,39 @@
+name: Rust planner
+on:
+  push:
+    paths: ['rust/**', 'Cargo.*', 'scripts/*.sh', 'src/**', '.github/workflows/rust.yml']
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  upstream:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: scripts/check-upstream.sh
+  desktop:
+    if: github.event_name != 'schedule'
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --workspace --locked
+      - run: cargo build --locked -p pob-desktop
+      - if: runner.os == 'Linux'
+        run: |
+          cargo fmt --all --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+          rustup target add wasm32-unknown-unknown
+          cargo check --locked -p pob-core --target wasm32-unknown-unknown
+          scripts/parity.sh

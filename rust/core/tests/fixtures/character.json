@@ -1,0 +1,28 @@
+{
+  "character": {
+    "name": "RiverArrow",
+    "class": "Ranger1",
+    "level": 71,
+    "league": "Standard",
+    "passives": {
+      "hashes": [13828],
+      "jewel_data": {},
+      "specialisations": {"set2": [1140]},
+      "skill_overrides": {"1140": {"name": "Intelligence"}},
+      "quest_stats": ["+70 to [Spirit|Spirit]", "+20 to maximum Life"]
+    },
+    "equipment": [
+      {"inventoryId":"Weapon", "id":"bow", "frameType":0, "name":"", "typeLine":"Crude Bow", "ilvl":5, "properties":[]},
+      {"inventoryId":"Ring", "id":"ring", "frameType":2, "name":"Doom Loop", "typeLine":"Iron Ring", "ilvl":32,
+       "properties":[], "explicitMods":[{"description":"+35 to maximum [Life]", "flags":{"fractured":true}}]},
+      {"inventoryId":"Helm", "id":"helm", "frameType":0, "name":"", "typeLine":"Runeforged Sentinel Greathelm", "ilvl":52,
+       "properties":[{"name":"[Ward|Runic Ward]", "values":[["180",0]]}]}
+    ],
+    "jewels": [],
+    "skills": [
+      {"typeLine":"Lightning Arrow", "support":false,
+       "properties":[{"name":"Level","values":[["17",0]]},{"name":"","values":[["15 Levels from Gem",0]]},{"name":"[Quality]","values":[["+12%",0]]}],
+       "socketedItems":[{"typeLine":"Multishot I","support":true,"properties":[{"name":"Level","values":[["1",0]]}]}]}
+    ]
+  }
+}

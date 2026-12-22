@@ -6,6 +6,10 @@
   <img alt="Items tab" src="https://github.com/user-attachments/assets/de8e6dc0-1e1a-46c5-b8a4-18877e67d48d" width="48%" />
 </p>
 
+## Rust desktop preview
+
+See the [Rust workspace guide](rust/README.md) for build instructions, supported features, parity checks and upstream tracking. Calculations are partial. Keep a separate copy of your builds.
+
 ## Download
 Head over to the [Releases](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases) page to download the install wizard or portable zip.
 

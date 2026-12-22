@@ -50,3 +50,7 @@ runtime/SimpleGraphic/Screenshots
 
 .emmyrc.json
 .luarc.json
+
+# Rust build output
+/target/
+pob-oauth.local.json
