@@ -59,6 +59,33 @@ describe("ImportTab", function()
 		assert.True(importTab.controls.charSelect.list[1].detail:match("Future Ascendancy") ~= nil)
 	end)
 
+	it("copies only character planning data without changing the open build", function()
+		local tab = build.importTab
+		local previousCopy = _G.Copy
+		local copied
+		local oldLevel = build.characterLevel
+		tab.DownloadCharacter = function(_, done)
+			done({
+				name = "Test", class = "Ranger", level = 71, league = "Standard",
+				passives = { hashes = { 13828 } }, equipment = { { inventoryId = "Weapon" } },
+				skills = { { typeLine = "Lightning Arrow" } }, jewels = { },
+				inventory = { { name = "Private" } }, account = { name = "Private" },
+			})
+		end
+		_G.Copy = function(value) copied = value end
+		local ok, err = pcall(tab.controls.charCopyJson.onClick)
+		_G.Copy = previousCopy
+		assert.True(ok, err)
+		local char = require("dkjson").decode(copied).character
+		assert.are.equal("Test", char.name)
+		assert.are.equal(13828, char.passives.hashes[1])
+		assert.are.equal("Weapon", char.equipment[1].inventoryId)
+		assert.are.equal("Lightning Arrow", char.skills[1].typeLine)
+		assert.is_nil(char.inventory)
+		assert.is_nil(char.account)
+		assert.are.equal(oldLevel, build.characterLevel)
+	end)
+
 	it("imports Split Personality alternate class start from character JSON", function()
 		local spec = build.spec
 		local socketNode = spec.nodes[60735]

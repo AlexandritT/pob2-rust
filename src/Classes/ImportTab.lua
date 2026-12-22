@@ -119,6 +119,17 @@ function ImportTabClass:ImportTab(build)
 		return self.charImportMode == "SELECTCHAR"
 	end
 	self.controls.charImportTreeClearJewels = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.charImportTree, "RIGHT" }, { 90, 0, 18 }, "Delete jewels:", nil, "Delete all existing jewels when importing.", true)
+	self.controls.charCopyJson = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.charImportTreeClearJewels, "RIGHT" }, { 8, 0, 146, 20 }, "Copy character JSON", function()
+		self:DownloadCharacter(function(char)
+			-- Only copy the fields needed for planning. Leave the account and backpack out.
+			Copy(dkjson.encode({ character = {
+				name = char.name, class = char.class, league = char.league, level = char.level,
+				passives = char.passives, jewels = char.jewels, equipment = char.equipment, skills = char.skills,
+			} }))
+			self.charImportStatus = colorCodes.POSITIVE.."Character JSON copied."
+		end)
+	end)
+	self.controls.charCopyJson.enabled = self.controls.charImportTree.enabled
 	self.controls.charImportItems = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.charImportTree, "LEFT" }, { 0, 36, 110, 20 }, "Items and Skills", function()
 		self:DownloadItems()
 	end)
